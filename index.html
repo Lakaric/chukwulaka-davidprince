@@ -1510,7 +1510,7 @@ window.__setBoard=np=>{pages=np;p=0;show()};
   const root=document.documentElement, btns=[...document.querySelectorAll('.trk button')];
   const statsBox=document.querySelector('.stats'), stats=[...statsBox.querySelectorAll(':scope>div')];
   const lanesBox=document.querySelector('.lanes'), lanes=[...lanesBox.children];
-  const heads=[...document.querySelectorAll('#work .group-head')];
+  const heads=[...document.querySelectorAll('#work .group-head')].filter(h=>!h.closest('.motion'));
   const prodHead=heads[0], prodGrid=prodHead.nextElementSibling, siteHead=heads[1], siteGrid=siteHead.nextElementSibling;
   const tickBox=document.querySelector('.tickets');
   let cur=null;

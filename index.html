@@ -644,6 +644,16 @@ html[data-theme="dark"]{color-scheme:dark}
 @media (prefers-reduced-motion:reduce){.swapping [data-sw]{animation:none}}
 .trk span,.trk button{white-space:nowrap}
 @media (max-width:420px){.trk span{display:none}.trk button{padding:7px 12px;font-size:.85rem}}
+
+/* ---------- Ticket metrics + AI line ---------- */
+.ticket .tm{display:inline-block;margin-top:8px;font:600 .74rem var(--mono);font-style:normal;letter-spacing:.01em;background:rgba(26,34,56,.08);color:var(--ink);padding:4px 8px;border-radius:6px}
+.ticket[aria-selected="true"] .tm{background:var(--ink);color:#fff}
+[data-theme="dark"] .ticket .tm{background:rgba(196,167,245,.14);color:#E4D7FB}
+[data-theme="dark"] .ticket[aria-selected="true"] .tm{background:#1A2238;color:#fff}
+.ai{display:inline-flex;align-items:center;gap:8px;margin:6px 0 22px;font:600 .92rem var(--body);white-space:nowrap;color:var(--ink);background:rgba(255,255,255,.45);border:1.5px solid rgba(26,34,56,.25);padding:7px 14px;border-radius:999px}
+.ai span{color:#6D3FD1;font-size:1rem}
+@media (max-width:560px){.ai{white-space:normal;font-size:.85rem;border-radius:16px}}
+.js .hero .ai{opacity:0;animation:fadeup .8s .55s ease forwards}
 </style>
 </head>
 <body>
@@ -673,6 +683,7 @@ html[data-theme="dark"]{color-scheme:dark}
         <div class="trk" role="group" aria-label="Show my portfolio for"><span>Hiring for</span><button type="button" data-t="product" aria-pressed="true">Product design</button><button type="button" data-t="wp" aria-pressed="false">WordPress</button></div></div>
         <h1 data-sw="h1"><span><i>I design products,</i></span><span><i>then I ship them.</i></span></h1>
         <p class="lede" data-sw="lede">I'm Chukwulaka Davidprince, a product designer in Lagos working across SaaS, fintech and hosting platforms. I design the product, build the WordPress site that sells it, and keep the hosting behind it running.</p>
+        <p class="ai" data-sw="ai"><span aria-hidden="true">✦</span> AI-native workflow · Claude + Figma</p>
         <div class="now" id="now" aria-live="polite"><span class="now-ico" id="nowIco" aria-hidden="true">🎨</span><span><small id="nowTime">Lagos</small><b id="nowText">Right now I'm probably designing in Figma.</b></span></div>
         <div class="ctas">
           <a class="btn btn-ink" href="#work">See my work</a>
@@ -722,12 +733,12 @@ html[data-theme="dark"]{color-scheme:dark}
       </div>
 
       <div class="tickets" role="tablist" aria-label="Featured case studies">
-        <button class="ticket" role="tab" aria-selected="true" aria-controls="case1" id="t1" data-n="1"><small>N°1, SaaS product</small><b>BizPilot</b></button>
-        <button class="ticket" role="tab" aria-selected="false" aria-controls="case5" id="t5" data-n="2" tabindex="-1"><small>N°2, audit and rebuild</small><b>Akuned</b></button>
-        <button class="ticket" role="tab" aria-selected="false" aria-controls="case6" id="t6" tabindex="-1"><small>N°3, audit and improvement</small><b>Heizong Technologies</b></button>
-        <button class="ticket" role="tab" aria-selected="false" aria-controls="case2" id="t2" data-n="3" tabindex="-1"><small>N°4, lead generation</small><b>Hugo Boss Aluminium</b></button>
-        <button class="ticket" role="tab" aria-selected="false" aria-controls="case3" id="t3" data-n="4" tabindex="-1"><small>N°5, build and rebuild</small><b>St. Emmy Jesse</b></button>
-        <button class="ticket" role="tab" aria-selected="false" aria-controls="case4" id="t4" data-n="5" tabindex="-1"><small>N°6, fundraising</small><b>ICC Land Project</b></button>
+        <button class="ticket" role="tab" aria-selected="true" aria-controls="case1" id="t1" data-n="1"><small>N°1, SaaS product</small><b>BizPilot</b><em class="tm">0→1 · launched live</em></button>
+        <button class="ticket" role="tab" aria-selected="false" aria-controls="case5" id="t5" data-n="2" tabindex="-1"><small>N°2, audit and rebuild</small><b>Akuned</b><em class="tm">1 long scroll → 5 focused pages</em></button>
+        <button class="ticket" role="tab" aria-selected="false" aria-controls="case6" id="t6" tabindex="-1"><small>N°3, audit and improvement</small><b>Heizong Technologies</b><em class="tm">30s → 0.2s page load</em></button>
+        <button class="ticket" role="tab" aria-selected="false" aria-controls="case2" id="t2" data-n="3" tabindex="-1"><small>N°4, lead generation</small><b>Hugo Boss Aluminium</b><em class="tm">24h quote turnaround</em></button>
+        <button class="ticket" role="tab" aria-selected="false" aria-controls="case3" id="t3" data-n="4" tabindex="-1"><small>N°5, build and rebuild</small><b>St. Emmy Jesse</b><em class="tm">Rebuilt from scratch</em></button>
+        <button class="ticket" role="tab" aria-selected="false" aria-controls="case4" id="t4" data-n="5" tabindex="-1"><small>N°6, fundraising</small><b>ICC Land Project</b><em class="tm">3 ways to give online</em></button>
       </div>
       <div class="cases">
         <article class="case" role="tabpanel" id="case1" aria-labelledby="t1">
@@ -1434,6 +1445,7 @@ window.__setBoard=np=>{pages=np;p=0;show()};
       workp:'Six projects that show the full range: a SaaS product, two site audits, a lead-generation site, a build-and-rebuild, and a fundraising platform.',
       svcp:'Hire me for one part or all three. The person who designs your site can also launch it and fix it later.',
       abouth:'From maps to products',
+      ai:'<span aria-hidden="true">✦</span> AI-native workflow · Claude + Figma',
       board:'Departures board listing recent projects: BizPilot, MediChain, Breeze, AKT Orbit, Akuned, Heizong and more',
       tickets:['t1','t5','t6','t2','t3','t4'],
       stats:[0,1,2,3], lanes:[0,1,2], sitesFirst:false,
@@ -1450,6 +1462,7 @@ window.__setBoard=np=>{pages=np;p=0;show()};
       workp:'Six projects that show how I work on WordPress: two audits and rebuilds, a build-and-rebuild, a lead-generation site, a fundraising platform, and the SaaS product I designed.',
       svcp:'I design the site, build it in WordPress, host it and fix it later. Hire me for one part or all of it.',
       abouth:'From maps to websites',
+      ai:'<span aria-hidden="true">✦</span> AI-native workflow · Claude + Figma + WordPress',
       board:'Departures board listing live WordPress sites: Heizong, Akuned, St. Emmy Jesse, Hugo Boss Aluminium, Lilacdon and more',
       tickets:['t6','t5','t3','t2','t4','t1'],
       stats:[3,1,0,2], lanes:[1,2,0], sitesFirst:true,
